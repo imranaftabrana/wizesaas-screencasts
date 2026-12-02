@@ -404,7 +404,8 @@
     var placeOnCartPage = function ($fbt) {
         var $footer = $('#main-cart-footer, main .cart__footer').first();
         if ($footer.length) {
-            $fbt.insertBefore($footer);
+            // Dawn-style themes: the footer section has no side margins of its own, so use the theme's page width.
+            $('<div class="page-width satcb-fbt-cart-wrap"></div>').append($fbt).insertBefore($footer);
             return true;
         }
         var $form = $('main form[action*="/cart"]').not('[action*="/cart/add"]').first();
